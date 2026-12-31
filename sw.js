@@ -1,5 +1,5 @@
 /* Κρατάει την εφαρμογή στο κινητό, για να ανοίγει και χωρίς σήμα. Δεν αγγίζει τις ώρες που έχουν γραφτεί. */
-const V = "ores-a78ba05c1af4", FILES = ["./","files-B21CDJwB.js","icon-180.png","icon-192.png","icon-512.png","index-Snk_aqdV.js","inter-greek-wght-normal-BtSaepdR.woff2","inter-latin-wght-normal-CPo4TwZS.woff2","manifest.json"];
+const V = "ores-ceac69ca3d81", FILES = ["./","files-Bv-arKTd.js","icon-180.png","icon-192.png","icon-512.png","index-BvieWZD9.js","inter-greek-wght-normal-BtSaepdR.woff2","inter-latin-wght-normal-CPo4TwZS.woff2","manifest.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))))));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("ores-") && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("message", (e) => { if (e.data === "go") self.skipWaiting(); });
